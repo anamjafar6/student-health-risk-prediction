@@ -2,7 +2,7 @@
 
 ## About This Project
 
-This was a multiclass classification competition where the goal was to predict a student's health_condition based on lifestyle and health features. There were three target classes: at-risk, unhealthy, and fit. The dataset was synthetic but inspired by real student health data, and the evaluation metric was Balanced Accuracy rather than plain accuracy — which turned out to be an important clue about the nature of the dataset.
+This was a multiclass classification competition where the goal was to predict a student's health_condition based on lifestyle and health features. There were three target classes: at-risk, unhealthy, and fit. The dataset was synthetic but inspired by real student health data, and the evaluation metric was Balanced Accuracy rather than plain ,accuracy — which turned out to be an important clue about the nature of the dataset.
 
 ## My Approach
 
@@ -10,7 +10,7 @@ I started with exploratory data analysis to understand the dataset before touchi
 
 After EDA, I handled missing values (mean imputation for numeric columns, mode for categorical columns, since none of the columns had more than 12% missing data) and encoded the categorical features , ordinal encoding for features with a natural order (stress_level, sleep_quality, physical_activity_level, smoking_alcohol) and one-hot encoding for nominal features (diet_type, gender).
 
-I built a baseline Logistic Regression model first (80.92% balanced accuracy), then moved to tree-based models , Random Forest and XGBoost. since they can capture non-linear feature interactions without needing them to be manually specified. I also did hyperparameter tuning and tried an ensemble (Random Forest + XGBoost combined via soft voting), though the biggest gains in this project didn't come from any of these — they came from two things described below.
+I built a baseline Logistic Regression model first (80.92% balanced accuracy), then moved to tree-based models , Random Forest and XGBoost. since they can capture non-linear feature interactions without needing them to be manually specified. I also did hyperparameter tuning and tried an ensemble (Random Forest + XGBoost combined via soft voting), though the biggest gains in this project didn't come from any of these , they came from two things described below.
 
 ## Key Discovery #1: Feature Engineering from Error Analysis
 
@@ -43,8 +43,8 @@ I applied sample weighting (class_weight='balanced') when training XGBoost, whic
 
 ## What I Learned
 
-- Balanced accuracy and plain accuracy can tell completely different stories on imbalanced data — a model can look great on one and mediocre on the other.
-- The most useful features weren't the ones I picked from intuition alone (I originally guessed diet_type would matter — it turned out to be one of the weakest features). They came from digging into what the model was actually getting wrong.
+- Balanced accuracy and plain accuracy can tell completely different stories on imbalanced data , a model can look great on one and mediocre on the other.
+- The most useful features weren't the ones I picked from intuition alone (I originally guessed diet_type would matter , it turned out to be one of the weakest features). They came from digging into what the model was actually getting wrong.
 - Not every feature idea works. I tried a ratio feature (calorie_expenditure / exercise_duration) that had to be discarded due to division instability, and another feature (active_high_steps) that showed a real but weak pattern in EDA and ended up adding zero improvement once the model was retrained , XGBoost had likely already captured that signal from the raw features.
 - Hyperparameter tuning and ensembling gave very small or even negative returns compared to addressing the core class imbalance problem directly. The biggest lesson here was learning where to actually invest effort — not every technique that "sounds like it should help" ends up mattering as much as expected.
 - A single scaling bug (applying StandardScaler twice by accident) completely broke my first submission and predicted almost no unhealthy cases at all , a good reminder to sanity-check prediction distributions before submitting, not just trust that the code ran without errors.
